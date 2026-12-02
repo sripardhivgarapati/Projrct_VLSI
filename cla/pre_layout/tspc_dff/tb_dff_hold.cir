@@ -1,0 +1,54 @@
+* tb_dff_hold.sp : hold-time sweep, D held at old value then changed AFTER the test edge
+* v(toff) = offset in ns between the test clock edge and the D transition (positive = D changes after the edge)
+* models: course TSMC 180 nm file (CMOSN / CMOSP)
+.include ../../models/TSMC_180nm.txt
+.include tspc_dff.cir
+.include ../inv/inv.cir
+.param lam=0.09u tr=80p
+
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n {tr} {tr} {1n-tr} 2n)
+Vold dold 0 DC 1.8
+Vnew dnew 0 DC 0
+Voff toff 0 DC 0.2
+* D = dold (captured at the test edge, 5n) then goes to dnew starting (toff) ns AFTER the edge
+Bd d 0 V = v(dold) + (v(dnew)-v(dold))*min(max((time-(5e-9+v(toff)*1e-9))/80e-12,0),1)
+
+Xdff d clk q vdd 0 tspc_dff
+Xl q ql vdd 0 inv
+
+.control
+* plot windows open in interactive mode; hardcopy always writes SVGs to plots/ (works with -b too)
+set hcopydevtype=svg
+set color0=white
+set color1=black
+echo "===== HOLD, old D=1 then D falls: PASS if q@5.9n ~1.8 ====="
+alter Vold dc = 1.8
+alter Vnew dc = 0
+set qlist = ( )
+foreach val 0.2 0.1 0.08 0.06 0.04 0.02 0 -0.02 -0.04 -0.06 -0.08
+  alter Voff dc = $val
+  tran 1p 7n
+  meas tran qchk find v(q) at=5.9n
+  echo "hold offset (ns) = $val   q@5.9n =" $&qchk
+  set qlist = ( $qlist {$curplot}.v(q) )
+end
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-hold-Dfall-after-edge
+plot v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-hold-Dfall-after-edge
+hardcopy Q1-DFF-hold-Dfall-after-edge.svg v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-hold-Dfall-after-edge
+echo "===== HOLD, old D=0 then D rises: PASS if q@5.9n ~0 ====="
+alter Vold dc = 0
+alter Vnew dc = 1.8
+set qlist = ( )
+foreach val 0.2 0.1 0.08 0.06 0.04 0.02 0 -0.02 -0.04 -0.06 -0.08
+  alter Voff dc = $val
+  tran 1p 7n
+  meas tran qchk find v(q) at=5.9n
+  echo "hold offset (ns) = $val   q@5.9n =" $&qchk
+  set qlist = ( $qlist {$curplot}.v(q) )
+end
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-hold-Drise-after-edge
+plot v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-hold-Drise-after-edge
+hardcopy Q1-DFF-hold-Drise-after-edge.svg v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-hold-Drise-after-edge
+.endc
+.end

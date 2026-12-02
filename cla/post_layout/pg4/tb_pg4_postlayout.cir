@@ -1,0 +1,142 @@
+* 4-bit P/G block: 7 vectors, all 8 outputs checked, all-bit-switching delays, power (post-layout, Magic-extracted)
+.include ../../models/TSMC_180nm.txt
+.include ../../pre_layout/inv/inv.cir
+.include ../../pre_layout/and2/and2.cir
+.include ../../pre_layout/xor2/xor2.cir
+.include pg4_ext.cir
+
+VDD  vdd  gnd 1.8
+VDUT vdut gnd 1.8
+
+* ---- Inputs, one vector every 2 ns (a3..a0 / b3..b0 -> p / g) ----
+* v0: a=1010 b=1100 -> p=0110 g=1000
+* v1: a=0101 b=0110 -> p=0011 g=0100
+* v2: a=1010 b=0011 -> p=1001 g=0010
+* v3: a=0101 b=1001 -> p=1100 g=0001
+* v4: a=1111 b=0000 -> p=1111 g=0000
+* v5: a=1111 b=1111 -> p=0000 g=1111
+* v6: a=0000 b=0000 -> p=0000 g=0000
+VA0 a0in gnd PWL(0 0 2n 0 2.08n 1.8 4n 1.8 4.08n 0 6n 0 6.08n 1.8 12n 1.8 12.08n 0)
+VA1 a1in gnd PWL(0 1.8 2n 1.8 2.08n 0 4n 0 4.08n 1.8 6n 1.8 6.08n 0 8n 0 8.08n 1.8 12n 1.8 12.08n 0)
+VA2 a2in gnd PWL(0 0 2n 0 2.08n 1.8 4n 1.8 4.08n 0 6n 0 6.08n 1.8 12n 1.8 12.08n 0)
+VA3 a3in gnd PWL(0 1.8 2n 1.8 2.08n 0 4n 0 4.08n 1.8 6n 1.8 6.08n 0 8n 0 8.08n 1.8 12n 1.8 12.08n 0)
+VB0 b0in gnd PWL(0 0 4n 0 4.08n 1.8 8n 1.8 8.08n 0 10n 0 10.08n 1.8 12n 1.8 12.08n 0)
+VB1 b1in gnd PWL(0 0 2n 0 2.08n 1.8 6n 1.8 6.08n 0 10n 0 10.08n 1.8 12n 1.8 12.08n 0)
+VB2 b2in gnd PWL(0 1.8 4n 1.8 4.08n 0 10n 0 10.08n 1.8 12n 1.8 12.08n 0)
+VB3 b3in gnd PWL(0 1.8 2n 1.8 2.08n 0 6n 0 6.08n 1.8 8n 1.8 8.08n 0 10n 0 10.08n 1.8 12n 1.8 12.08n 0)
+
+* ---- Input buffers ----
+Xa0b1 a0in a0n vdd gnd inv
+Xa0b2 a0n a0 vdd gnd inv
+Xa1b1 a1in a1n vdd gnd inv
+Xa1b2 a1n a1 vdd gnd inv
+Xa2b1 a2in a2n vdd gnd inv
+Xa2b2 a2n a2 vdd gnd inv
+Xa3b1 a3in a3n vdd gnd inv
+Xa3b2 a3n a3 vdd gnd inv
+Xb0b1 b0in b0n vdd gnd inv
+Xb0b2 b0n b0 vdd gnd inv
+Xb1b1 b1in b1n vdd gnd inv
+Xb1b2 b1n b1 vdd gnd inv
+Xb2b1 b2in b2n vdd gnd inv
+Xb2b2 b2n b2 vdd gnd inv
+Xb3b1 b3in b3n vdd gnd inv
+Xb3b2 b3n b3 vdd gnd inv
+
+* ---- DUT and 20L/10L inverter loads ----
+Xdut a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 vdut gnd pg4
+Xlp0 p0 p0l vdd gnd inv
+Xlp1 p1 p1l vdd gnd inv
+Xlp2 p2 p2l vdd gnd inv
+Xlp3 p3 p3l vdd gnd inv
+Xlg0 g0 g0l vdd gnd inv
+Xlg1 g1 g1l vdd gnd inv
+Xlg2 g2 g2l vdd gnd inv
+Xlg3 g3 g3l vdd gnd inv
+
+.tran 1p 14n
+
+* ---- Truth table (name ends in the expected value) ----
+.meas tran p0_v0_exp0 FIND v(p0) AT=1.8n
+.meas tran p1_v0_exp1 FIND v(p1) AT=1.8n
+.meas tran p2_v0_exp1 FIND v(p2) AT=1.8n
+.meas tran p3_v0_exp0 FIND v(p3) AT=1.8n
+.meas tran g0_v0_exp0 FIND v(g0) AT=1.8n
+.meas tran g1_v0_exp0 FIND v(g1) AT=1.8n
+.meas tran g2_v0_exp0 FIND v(g2) AT=1.8n
+.meas tran g3_v0_exp1 FIND v(g3) AT=1.8n
+.meas tran p0_v1_exp1 FIND v(p0) AT=3.8n
+.meas tran p1_v1_exp1 FIND v(p1) AT=3.8n
+.meas tran p2_v1_exp0 FIND v(p2) AT=3.8n
+.meas tran p3_v1_exp0 FIND v(p3) AT=3.8n
+.meas tran g0_v1_exp0 FIND v(g0) AT=3.8n
+.meas tran g1_v1_exp0 FIND v(g1) AT=3.8n
+.meas tran g2_v1_exp1 FIND v(g2) AT=3.8n
+.meas tran g3_v1_exp0 FIND v(g3) AT=3.8n
+.meas tran p0_v2_exp1 FIND v(p0) AT=5.8n
+.meas tran p1_v2_exp0 FIND v(p1) AT=5.8n
+.meas tran p2_v2_exp0 FIND v(p2) AT=5.8n
+.meas tran p3_v2_exp1 FIND v(p3) AT=5.8n
+.meas tran g0_v2_exp0 FIND v(g0) AT=5.8n
+.meas tran g1_v2_exp1 FIND v(g1) AT=5.8n
+.meas tran g2_v2_exp0 FIND v(g2) AT=5.8n
+.meas tran g3_v2_exp0 FIND v(g3) AT=5.8n
+.meas tran p0_v3_exp0 FIND v(p0) AT=7.8n
+.meas tran p1_v3_exp0 FIND v(p1) AT=7.8n
+.meas tran p2_v3_exp1 FIND v(p2) AT=7.8n
+.meas tran p3_v3_exp1 FIND v(p3) AT=7.8n
+.meas tran g0_v3_exp1 FIND v(g0) AT=7.8n
+.meas tran g1_v3_exp0 FIND v(g1) AT=7.8n
+.meas tran g2_v3_exp0 FIND v(g2) AT=7.8n
+.meas tran g3_v3_exp0 FIND v(g3) AT=7.8n
+.meas tran p0_v4_exp1 FIND v(p0) AT=9.8n
+.meas tran p1_v4_exp1 FIND v(p1) AT=9.8n
+.meas tran p2_v4_exp1 FIND v(p2) AT=9.8n
+.meas tran p3_v4_exp1 FIND v(p3) AT=9.8n
+.meas tran g0_v4_exp0 FIND v(g0) AT=9.8n
+.meas tran g1_v4_exp0 FIND v(g1) AT=9.8n
+.meas tran g2_v4_exp0 FIND v(g2) AT=9.8n
+.meas tran g3_v4_exp0 FIND v(g3) AT=9.8n
+.meas tran p0_v5_exp0 FIND v(p0) AT=11.8n
+.meas tran p1_v5_exp0 FIND v(p1) AT=11.8n
+.meas tran p2_v5_exp0 FIND v(p2) AT=11.8n
+.meas tran p3_v5_exp0 FIND v(p3) AT=11.8n
+.meas tran g0_v5_exp1 FIND v(g0) AT=11.8n
+.meas tran g1_v5_exp1 FIND v(g1) AT=11.8n
+.meas tran g2_v5_exp1 FIND v(g2) AT=11.8n
+.meas tran g3_v5_exp1 FIND v(g3) AT=11.8n
+.meas tran p0_v6_exp0 FIND v(p0) AT=13.8n
+.meas tran p1_v6_exp0 FIND v(p1) AT=13.8n
+.meas tran p2_v6_exp0 FIND v(p2) AT=13.8n
+.meas tran p3_v6_exp0 FIND v(p3) AT=13.8n
+.meas tran g0_v6_exp0 FIND v(g0) AT=13.8n
+.meas tran g1_v6_exp0 FIND v(g1) AT=13.8n
+.meas tran g2_v6_exp0 FIND v(g2) AT=13.8n
+.meas tran g3_v6_exp0 FIND v(g3) AT=13.8n
+* ---- Delays: all bits switching, v4 -> v5 (b rises) and v5 -> v6 (a falls) ----
+.meas tran tphl_p0_v5 TRIG v(b0) VAL=0.9 RISE=1 TD=9.9n TARG v(p0) VAL=0.9 FALL=1 TD=9.9n
+.meas tran tplh_g0_v5 TRIG v(b0) VAL=0.9 RISE=1 TD=9.9n TARG v(g0) VAL=0.9 RISE=1 TD=9.9n
+.meas tran tphl_g0_v6 TRIG v(a0) VAL=0.9 FALL=1 TD=11.9n TARG v(g0) VAL=0.9 FALL=1 TD=11.9n
+.meas tran tphl_p1_v5 TRIG v(b1) VAL=0.9 RISE=1 TD=9.9n TARG v(p1) VAL=0.9 FALL=1 TD=9.9n
+.meas tran tplh_g1_v5 TRIG v(b1) VAL=0.9 RISE=1 TD=9.9n TARG v(g1) VAL=0.9 RISE=1 TD=9.9n
+.meas tran tphl_g1_v6 TRIG v(a1) VAL=0.9 FALL=1 TD=11.9n TARG v(g1) VAL=0.9 FALL=1 TD=11.9n
+.meas tran tphl_p2_v5 TRIG v(b2) VAL=0.9 RISE=1 TD=9.9n TARG v(p2) VAL=0.9 FALL=1 TD=9.9n
+.meas tran tplh_g2_v5 TRIG v(b2) VAL=0.9 RISE=1 TD=9.9n TARG v(g2) VAL=0.9 RISE=1 TD=9.9n
+.meas tran tphl_g2_v6 TRIG v(a2) VAL=0.9 FALL=1 TD=11.9n TARG v(g2) VAL=0.9 FALL=1 TD=11.9n
+.meas tran tphl_p3_v5 TRIG v(b3) VAL=0.9 RISE=1 TD=9.9n TARG v(p3) VAL=0.9 FALL=1 TD=9.9n
+.meas tran tplh_g3_v5 TRIG v(b3) VAL=0.9 RISE=1 TD=9.9n TARG v(g3) VAL=0.9 RISE=1 TD=9.9n
+.meas tran tphl_g3_v6 TRIG v(a3) VAL=0.9 FALL=1 TD=11.9n TARG v(g3) VAL=0.9 FALL=1 TD=11.9n
+
+.control
+run
+meas tran iavg avg i(VDUT) from=0 to=14n
+let pavg_dut = -1.8*iavg
+print pavg_dut
+set hcopydevtype = svg
+set color0 = white
+set color1 = black
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-PG4-postlayout-transient
+plot v(g0) v(g1)+2 v(g2)+4 v(g3)+6 v(p0)+8 v(p1)+10 v(p2)+12 v(p3)+14 title GarapatiSriPardhiv-2025102078-Q1-PG4-postlayout-transient
+hardcopy q1-pg4-postlayout-transient.svg v(g0) v(g1)+2 v(g2)+4 v(g3)+6 v(p0)+8 v(p1)+10 v(p2)+12 v(p3)+14 title GarapatiSriPardhiv-2025102078-Q1-PG4-postlayout-transient
+.endc
+.end

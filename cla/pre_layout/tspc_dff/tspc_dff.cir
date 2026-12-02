@@ -1,0 +1,46 @@
+* TSPC DFF: positive-edge, 11T (9T core + output inverter), pins d clk q vdd gnd 
+.param LAMBDA = 0.09u
+.param L = 0.18u
+.param WP1 = 30*LAMBDA
+.param WP2 = 30*LAMBDA
+.param WN1 = 10*LAMBDA
+.param WP3 = 20*LAMBDA
+.param WN2 = 20*LAMBDA
+.param WN3 = 20*LAMBDA
+.param WP4 = 20*LAMBDA
+.param WN4 = 20*LAMBDA
+.param WN5 = 20*LAMBDA
+.param WP5 = 20*LAMBDA
+.param WN6 = 10*LAMBDA
+
+.subckt tspc_dff d clk q vdd gnd
+* ---- Stage 1 ----
+MP1 a d vdd vdd CMOSP W={WP1} L={L}
++ AS={5*WP1*LAMBDA} PS={10*LAMBDA+2*WP1} AD={5*WP1*LAMBDA} PD={10*LAMBDA+2*WP1}
+MP2 x clk a vdd CMOSP W={WP2} L={L}
++ AS={5*WP2*LAMBDA} PS={10*LAMBDA+2*WP2} AD={5*WP2*LAMBDA} PD={10*LAMBDA+2*WP2}
+MN1 x d gnd gnd CMOSN W={WN1} L={L}
++ AS={5*WN1*LAMBDA} PS={10*LAMBDA+2*WN1} AD={5*WN1*LAMBDA} PD={10*LAMBDA+2*WN1}
+
+* ---- Stage 2 ----
+MP3 y clk vdd vdd CMOSP W={WP3} L={L}
++ AS={5*WP3*LAMBDA} PS={10*LAMBDA+2*WP3} AD={5*WP3*LAMBDA} PD={10*LAMBDA+2*WP3}
+MN2 y x b gnd CMOSN W={WN2} L={L}
++ AS={5*WN2*LAMBDA} PS={10*LAMBDA+2*WN2} AD={5*WN2*LAMBDA} PD={10*LAMBDA+2*WN2}
+MN3 b clk gnd gnd CMOSN W={WN3} L={L}
++ AS={5*WN3*LAMBDA} PS={10*LAMBDA+2*WN3} AD={5*WN3*LAMBDA} PD={10*LAMBDA+2*WN3}
+
+* ---- Stage 3 ----
+MP4 qb y vdd vdd CMOSP W={WP4} L={L}
++ AS={5*WP4*LAMBDA} PS={10*LAMBDA+2*WP4} AD={5*WP4*LAMBDA} PD={10*LAMBDA+2*WP4}
+MN4 qb clk c gnd CMOSN W={WN4} L={L}
++ AS={5*WN4*LAMBDA} PS={10*LAMBDA+2*WN4} AD={5*WN4*LAMBDA} PD={10*LAMBDA+2*WN4}
+MN5 c y gnd gnd CMOSN W={WN5} L={L}
++ AS={5*WN5*LAMBDA} PS={10*LAMBDA+2*WN5} AD={5*WN5*LAMBDA} PD={10*LAMBDA+2*WN5}
+
+* ---- Output inverter ----
+MP5 q qb vdd vdd CMOSP W={WP5} L={L}
++ AS={5*WP5*LAMBDA} PS={10*LAMBDA+2*WP5} AD={5*WP5*LAMBDA} PD={10*LAMBDA+2*WP5}
+MN6 q qb gnd gnd CMOSN W={WN6} L={L}
++ AS={5*WN6*LAMBDA} PS={10*LAMBDA+2*WN6} AD={5*WN6*LAMBDA} PD={10*LAMBDA+2*WN6}
+.ends tspc_dff

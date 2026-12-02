@@ -1,0 +1,34 @@
+* SIMD-reconfigurable 8-bit adder: two ADD4 blocks + carry gate (needs add4.cir)
+*   simd = 0 : one 8-bit add,        c_in(upper) = c4
+*   simd = 1 : two independent 4-bit adds, c_in(upper) = 0
+* pin order: a0..a7 b0..b7 c0 simd s0..s7 c4 c8 vdd gnd   (c4 = carry out of the lower nibble)
+.param LAMBDA = 0.09u
+.param L = 0.18u
+.param WP_CG = 40*LAMBDA
+.param WN_CG = 10*LAMBDA
+
+* ---- Carry gate: cin = NOR(c4b, simd) = c4 . ~simd, NOR2 sized like the 20/10 inverter ----
+* late input c4b on the pMOS next to the output, simd (static) on the pMOS next to vdd
+.subckt cgate c4b simd cin vdd gnd
+MP1 x simd vdd vdd CMOSP W={WP_CG} L={L}
++ AS={5*WP_CG*LAMBDA} PS={10*LAMBDA+2*WP_CG} AD={5*WP_CG*LAMBDA} PD={10*LAMBDA+2*WP_CG}
+MP2 cin c4b x vdd CMOSP W={WP_CG} L={L}
++ AS={5*WP_CG*LAMBDA} PS={10*LAMBDA+2*WP_CG} AD={5*WP_CG*LAMBDA} PD={10*LAMBDA+2*WP_CG}
+MN1 cin c4b gnd gnd CMOSN W={WN_CG} L={L}
++ AS={5*WN_CG*LAMBDA} PS={10*LAMBDA+2*WN_CG} AD={5*WN_CG*LAMBDA} PD={10*LAMBDA+2*WN_CG}
+MN2 cin simd gnd gnd CMOSN W={WN_CG} L={L}
++ AS={5*WN_CG*LAMBDA} PS={10*LAMBDA+2*WN_CG} AD={5*WN_CG*LAMBDA} PD={10*LAMBDA+2*WN_CG}
+.ends cgate
+
+* ---- SIMD 8-bit adder ----
+.subckt simd8 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 simd s0 s1 s2 s3 s4 s5 s6 s7 c4 c8 vdd gnd
+Xlo a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 c4b vdd gnd add4
+Xcg c4b simd cin vdd gnd cgate
+Xhi a4 a5 a6 a7 b4 b5 b6 b7 cin s4 s5 s6 s7 c8 c8b vdd gnd add4
+.ends simd8
+
+* ---- Baseline 8-bit adder for the penalty comparison: same two ADD4 blocks, c4 wired straight through ----
+.subckt add8_base a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 s0 s1 s2 s3 s4 s5 s6 s7 c4 c8 vdd gnd
+Xlo a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 c4b vdd gnd add4
+Xhi a4 a5 a6 a7 b4 b5 b6 b7 c4 s4 s5 s6 s7 c8 c8b vdd gnd add4
+.ends add8_base

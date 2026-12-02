@@ -1,0 +1,55 @@
+* NAND2: truth table, timing arcs, power
+.include ../../models/TSMC_180nm.txt
+.include ../inv/inv.cir
+.include nand2.cir
+
+VDD  vdd  gnd 1.8
+VDUT vdut gnd 1.8
+
+* ---- Inputs: (a,b) = 00 10 11 01 00 01 11 10 00, one change every 2 ns ----
+VA ain gnd PWL(0 0 2n 0 2.08n 1.8 6n 1.8 6.08n 0 12n 0 12.08n 1.8 16n 1.8 16.08n 0)
+VB bin gnd PWL(0 0 4n 0 4.08n 1.8 8n 1.8 8.08n 0 10n 0 10.08n 1.8 14n 1.8 14.08n 0)
+
+* ---- Input buffers ----
+Xba1 ain an vdd gnd inv
+Xba2 an  a  vdd gnd inv
+Xbb1 bin bn vdd gnd inv
+Xbb2 bn  b  vdd gnd inv
+
+* ---- DUT and 20L/10L inverter load ----
+Xdut a b y vdut gnd nand2
+Xly y yl vdd gnd inv
+
+.tran 1p 18n
+
+* ---- Truth table (name ends in the expected value) ----
+.meas tran y_ab00_t1_exp1 FIND v(y) AT=1.5n
+.meas tran y_ab10_t3_exp1 FIND v(y) AT=3.5n
+.meas tran y_ab11_t5_exp0 FIND v(y) AT=5.5n
+.meas tran y_ab01_t7_exp1 FIND v(y) AT=7.5n
+.meas tran y_ab00_t9_exp1 FIND v(y) AT=9.5n
+.meas tran y_ab01_t11_exp1 FIND v(y) AT=11.5n
+.meas tran y_ab11_t13_exp0 FIND v(y) AT=13.5n
+.meas tran y_ab10_t15_exp1 FIND v(y) AT=15.5n
+.meas tran y_ab00_t17_exp1 FIND v(y) AT=17.5n
+* ---- Delays: tplh/tphl_<input>_o<other input> ----
+.meas tran tphl_b_o1 TRIG v(b) VAL=0.9 RISE=1 TD=3.9n TARG v(y) VAL=0.9 FALL=1 TD=3.9n
+.meas tran tplh_a_o1 TRIG v(a) VAL=0.9 FALL=1 TD=5.9n TARG v(y) VAL=0.9 RISE=1 TD=5.9n
+.meas tran tphl_a_o1 TRIG v(a) VAL=0.9 RISE=1 TD=11.9n TARG v(y) VAL=0.9 FALL=1 TD=11.9n
+.meas tran tplh_b_o1 TRIG v(b) VAL=0.9 FALL=1 TD=13.9n TARG v(y) VAL=0.9 RISE=1 TD=13.9n
+.meas tran trise_y TRIG v(y) VAL=0.18 RISE=1 TD=5.9n TARG v(y) VAL=1.62 RISE=1 TD=5.9n
+.meas tran tfall_y TRIG v(y) VAL=1.62 FALL=1 TD=3.9n TARG v(y) VAL=0.18 FALL=1 TD=3.9n
+
+.control
+run
+meas tran iavg avg i(VDUT) from=1n to=17n
+let pavg_dut = -1.8*iavg
+print pavg_dut
+set hcopydevtype = svg
+set color0 = white
+set color1 = black
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-NAND2-transient
+plot v(y) v(b)+2 v(a)+4 title GarapatiSriPardhiv-2025102078-Q1-NAND2-transient
+hardcopy q1-nand2-transient.svg v(y) v(b)+2 v(a)+4 title GarapatiSriPardhiv-2025102078-Q1-NAND2-transient
+.endc
+.end

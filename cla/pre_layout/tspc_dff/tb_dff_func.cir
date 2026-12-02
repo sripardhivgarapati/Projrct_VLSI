@@ -1,0 +1,54 @@
+* tb_dff_func.sp : functional test + clock-to-Q
+* models: course TSMC 180 nm file (CMOSN / CMOSP)
+.include ../../models/TSMC_180nm.txt
+.include tspc_dff.cir
+.include ../inv/inv.cir
+.param lam=0.09u tr=80p tper=2n
+
+Vdd vdd 0 1.8
+* clk rising edges (50%) at ~1.04n, 3.04n, 5.04n ... 17.04n
+Vclk clk 0 PULSE(0 1.8 1n {tr} {tr} {tper/2-tr} {tper})
+* data changes while clk is low (0.5n before an edge), plus one change at 15.3n while clk is high
+Vd d 0 PWL(0 0 2.5n 0 2.58n 1.8 6.5n 1.8 6.58n 0 8.5n 0 8.58n 1.8 10.5n 1.8 10.58n 0 14.5n 0 14.58n 1.8 15.3n 1.8 15.38n 0)
+
+Xdff d clk q vdd 0 tspc_dff
+* load: inverter 20L/10L, L=2L
+Xl q ql vdd 0 inv
+
+.tran 1p 20n
+
+* clock-to-Q (50% points)
+.meas tran tcq_lh TRIG v(clk) VAL=0.9 RISE=1 TD=2.5n TARG v(q) VAL=0.9 RISE=1 TD=2.5n
+.meas tran tcq_hl TRIG v(clk) VAL=0.9 RISE=1 TD=6.5n TARG v(q) VAL=0.9 FALL=1 TD=6.5n
+
+* sampled q ~0.9 ns after each rising edge (expected: 0 1 1 0 1 0 0 1 0)
+.meas tran q_e1_exp0 FIND v(q) AT=1.9n
+.meas tran q_e2_exp1 FIND v(q) AT=3.9n
+.meas tran q_e3_exp1 FIND v(q) AT=5.9n
+.meas tran q_e4_exp0 FIND v(q) AT=7.9n
+.meas tran q_e5_exp1 FIND v(q) AT=9.9n
+.meas tran q_e6_exp0 FIND v(q) AT=11.9n
+.meas tran q_e7_exp0 FIND v(q) AT=13.9n
+.meas tran q_e8_exp1 FIND v(q) AT=15.9n
+.meas tran q_e9_exp0 FIND v(q) AT=17.9n
+
+.control
+run
+* plot windows open in interactive mode; hardcopy always writes SVGs to plots/ (works with -b too)
+set hcopydevtype=svg
+set color0=white
+set color1=black
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-functional
+plot v(clk) v(d)+2 v(q)+4 title GarapatiSriPardhiv-2025102078-Q1-DFF-functional
+hardcopy Q1-DFF-functional.svg v(clk) v(d)+2 v(q)+4 title GarapatiSriPardhiv-2025102078-Q1-DFF-functional
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-internal-nodes
+plot v(clk) v(xdff.x)+2 v(xdff.y)+4 v(xdff.qb)+6 title GarapatiSriPardhiv-2025102078-Q1-DFF-internal-nodes
+hardcopy Q1-DFF-internal-nodes.svg v(clk) v(xdff.x)+2 v(xdff.y)+4 v(xdff.qb)+6 title GarapatiSriPardhiv-2025102078-Q1-DFF-internal-nodes
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-tcq-rise
+plot v(clk) v(q) xlimit 2.9n 3.4n title GarapatiSriPardhiv-2025102078-Q1-DFF-tcq-rise
+hardcopy Q1-DFF-tcq-rise.svg v(clk) v(q) xlimit 2.9n 3.4n title GarapatiSriPardhiv-2025102078-Q1-DFF-tcq-rise
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-tcq-fall
+plot v(clk) v(q) xlimit 6.9n 7.4n title GarapatiSriPardhiv-2025102078-Q1-DFF-tcq-fall
+hardcopy Q1-DFF-tcq-fall.svg v(clk) v(q) xlimit 6.9n 7.4n title GarapatiSriPardhiv-2025102078-Q1-DFF-tcq-fall
+.endc
+.end

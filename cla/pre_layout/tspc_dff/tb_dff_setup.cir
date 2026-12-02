@@ -1,0 +1,55 @@
+* tb_dff_setup.sp : setup-time sweep, D rising and D falling
+* v(toff) = offset in ns between the D transition and the test clock edge (DC source Voff, changed with alter)
+* models: course TSMC 180 nm file (CMOSN / CMOSP)
+.include ../../models/TSMC_180nm.txt
+.include tspc_dff.cir
+.include ../inv/inv.cir
+.param lam=0.09u tr=80p
+
+Vdd vdd 0 1.8
+* test edge starts at 5n; earlier edges at 1n and 3n load the old data value
+Vclk clk 0 PULSE(0 1.8 1n {tr} {tr} {1n-tr} 2n)
+Vold dold 0 DC 0
+Vnew dnew 0 DC 1.8
+Voff toff 0 DC 0.5
+* D goes dold -> dnew, starting (toff) ns BEFORE the test edge, slew = 80p (same as clk, so 50%-50% offset = toff)
+Bd d 0 V = v(dold) + (v(dnew)-v(dold))*min(max((time-(5e-9-v(toff)*1e-9))/80e-12,0),1)
+
+Xdff d clk q vdd 0 tspc_dff
+Xl q ql vdd 0 inv
+
+.control
+* plot windows open in interactive mode; hardcopy always writes SVGs to plots/ (works with -b too)
+set hcopydevtype=svg
+set color0=white
+set color1=black
+echo "===== D RISING (0->1): PASS if qchk ~1.8 ====="
+alter Vold dc = 0
+alter Vnew dc = 1.8
+set qlist = ( )
+foreach val 0.3 0.2 0.15 0.1 0.08 0.06 0.04 0.02 0 -0.02 -0.04 -0.06
+  alter Voff dc = $val
+  tran 1p 7n
+  meas tran qchk find v(q) at=5.9n
+  echo "setup offset (ns) = $val   q@5.9n =" $&qchk
+  set qlist = ( $qlist {$curplot}.v(q) )
+end
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-setup-Drise
+plot v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-setup-Drise
+hardcopy Q1-DFF-setup-Drise.svg v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-setup-Drise
+echo "===== D FALLING (1->0): PASS if qchk ~0 ====="
+alter Vold dc = 1.8
+alter Vnew dc = 0
+set qlist = ( )
+foreach val 0.3 0.2 0.15 0.1 0.08 0.06 0.04 0.02 0 -0.02 -0.04 -0.06
+  alter Voff dc = $val
+  tran 1p 7n
+  meas tran qchk find v(q) at=5.9n
+  echo "setup offset (ns) = $val   q@5.9n =" $&qchk
+  set qlist = ( $qlist {$curplot}.v(q) )
+end
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-DFF-setup-Dfall
+plot v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-setup-Dfall
+hardcopy Q1-DFF-setup-Dfall.svg v(clk) $qlist xlimit 4.7n 6n title GarapatiSriPardhiv-2025102078-Q1-DFF-setup-Dfall
+.endc
+.end

@@ -1,0 +1,56 @@
+* INV: VTC (VM, noise margins) and delay into the 20L/10L load
+.include ../../models/TSMC_180nm.txt
+.include inv.cir
+
+VDD  vdd  gnd 1.8
+VDUT vdut gnd 1.8
+VDC  vdc  gnd DC 0
+VIN  ain  gnd PWL(0 0 1n 0 1.08n 1.8 3n 1.8 3.08n 0)
+
+* ---- Input buffer (transient copy only) ----
+Xb1 ain an vdd gnd inv
+Xb2 an  a  vdd gnd inv
+
+* ---- DUT: VTC copy driven by VDC, transient copy driven by the buffer ----
+Xvtc vdc yv vdut gnd inv
+Xdut a   y  vdut gnd inv
+Xl   y   yl vdd  gnd inv
+Xlv  yv  ylv vdd gnd inv
+
+.control
+set hcopydevtype = svg
+set color0 = white
+set color1 = black
+
+* ---- VTC ----
+dc VDC 0 1.8 1m
+let gain = deriv(v(yv))
+meas dc vm  when v(yv)=v(vdc)
+meas dc vil find v(vdc) when gain=-1 cross=1
+meas dc vih find v(vdc) when gain=-1 cross=2
+meas dc voh find v(yv) at=0
+meas dc vol find v(yv) at=1.799
+let nml = vil - vol
+let nmh = voh - vih
+echo "VTC:  VM =" $&vm " VIL =" $&vil " VIH =" $&vih " VOH =" $&voh " VOL =" $&vol
+echo "      NML = VIL-VOL =" $&nml "   NMH = VOH-VIH =" $&nmh
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-INV-VTC
+plot v(yv) v(vdc) xlabel Vin title GarapatiSriPardhiv-2025102078-Q1-INV-VTC
+hardcopy q1-inv-vtc.svg v(yv) v(vdc) xlabel Vin title GarapatiSriPardhiv-2025102078-Q1-INV-VTC
+
+* ---- Transient ----
+tran 1p 5n
+meas tran y_in0_exp1 find v(y) at=0.9n
+meas tran y_in1_exp0 find v(y) at=2.9n
+meas tran tphl trig v(a) val=0.9 rise=1 targ v(y) val=0.9 fall=1
+meas tran tplh trig v(a) val=0.9 fall=1 targ v(y) val=0.9 rise=1
+meas tran tfall_y trig v(y) val=1.62 fall=1 targ v(y) val=0.18 fall=1
+meas tran trise_y trig v(y) val=0.18 rise=1 targ v(y) val=1.62 rise=1
+meas tran iavg avg i(VDUT) from=0.5n to=4.5n
+let pavg_dut = -1.8*iavg
+print pavg_dut
+set curplottitle= GarapatiSriPardhiv-2025102078-Q1-INV-transient
+plot v(y) v(a)+2 title GarapatiSriPardhiv-2025102078-Q1-INV-transient
+hardcopy q1-inv-transient.svg v(y) v(a)+2 title GarapatiSriPardhiv-2025102078-Q1-INV-transient
+.endc
+.end

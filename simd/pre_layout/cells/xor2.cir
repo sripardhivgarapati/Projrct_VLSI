@@ -1,0 +1,29 @@
+* XOR2: transmission-gate XOR, 8T (y = b ? ~a : a; b = select, a = data)
+.param LAMBDA = 0.09u
+.param L = 0.18u
+.param WP_XI = 20*LAMBDA
+.param WN_XI = 10*LAMBDA
+.param WP_TG = 20*LAMBDA
+.param WN_TG = 10*LAMBDA
+
+.subckt xor2 a b y vdd gnd
+* ---- Input inverters ----
+MPIA ab a vdd vdd CMOSP W={WP_XI} L={L}
++ AS={5*WP_XI*LAMBDA} PS={10*LAMBDA+2*WP_XI} AD={5*WP_XI*LAMBDA} PD={10*LAMBDA+2*WP_XI}
+MNIA ab a gnd gnd CMOSN W={WN_XI} L={L}
++ AS={5*WN_XI*LAMBDA} PS={10*LAMBDA+2*WN_XI} AD={5*WN_XI*LAMBDA} PD={10*LAMBDA+2*WN_XI}
+MPIB bb b vdd vdd CMOSP W={WP_XI} L={L}
++ AS={5*WP_XI*LAMBDA} PS={10*LAMBDA+2*WP_XI} AD={5*WP_XI*LAMBDA} PD={10*LAMBDA+2*WP_XI}
+MNIB bb b gnd gnd CMOSN W={WN_XI} L={L}
++ AS={5*WN_XI*LAMBDA} PS={10*LAMBDA+2*WN_XI} AD={5*WN_XI*LAMBDA} PD={10*LAMBDA+2*WN_XI}
+* ---- TG1: passes a when b = 0 ----
+MNT1 y bb a gnd CMOSN W={WN_TG} L={L}
++ AS={5*WN_TG*LAMBDA} PS={10*LAMBDA+2*WN_TG} AD={5*WN_TG*LAMBDA} PD={10*LAMBDA+2*WN_TG}
+MPT1 y b a vdd CMOSP W={WP_TG} L={L}
++ AS={5*WP_TG*LAMBDA} PS={10*LAMBDA+2*WP_TG} AD={5*WP_TG*LAMBDA} PD={10*LAMBDA+2*WP_TG}
+* ---- TG2: passes ab when b = 1 ----
+MNT2 y b ab gnd CMOSN W={WN_TG} L={L}
++ AS={5*WN_TG*LAMBDA} PS={10*LAMBDA+2*WN_TG} AD={5*WN_TG*LAMBDA} PD={10*LAMBDA+2*WN_TG}
+MPT2 y bb ab vdd CMOSP W={WP_TG} L={L}
++ AS={5*WP_TG*LAMBDA} PS={10*LAMBDA+2*WP_TG} AD={5*WP_TG*LAMBDA} PD={10*LAMBDA+2*WP_TG}
+.ends xor2

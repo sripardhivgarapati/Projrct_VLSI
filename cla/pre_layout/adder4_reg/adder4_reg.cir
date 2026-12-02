@@ -1,0 +1,27 @@
+* 4-bit CLA adder with registered inputs and outputs: 9 input DFFs -> P/G -> CLA -> Sum -> 5 output DFFs
+* needs tspc_dff.cir, inv.cir, and2.cir, xor2.cir, pg.cir, cla_cells.cir, sum4.cir
+
+.subckt adder4_reg a0 a1 a2 a3 b0 b1 b2 b3 c0 clk s0 s1 s2 s3 c4 vdd gnd
+* ---- Input registers ----
+Xra0 a0 clk qa0 vdd gnd tspc_dff
+Xra1 a1 clk qa1 vdd gnd tspc_dff
+Xra2 a2 clk qa2 vdd gnd tspc_dff
+Xra3 a3 clk qa3 vdd gnd tspc_dff
+Xrb0 b0 clk qb0 vdd gnd tspc_dff
+Xrb1 b1 clk qb1 vdd gnd tspc_dff
+Xrb2 b2 clk qb2 vdd gnd tspc_dff
+Xrb3 b3 clk qb3 vdd gnd tspc_dff
+Xrc0 c0 clk qc0 vdd gnd tspc_dff
+
+* ---- Combinational adder ----
+Xpg  qa0 qa1 qa2 qa3 qb0 qb1 qb2 qb3 p0 p1 p2 p3 g0 g1 g2 g3 vdd gnd pg4
+Xcla p0 p1 p2 p3 g0 g1 g2 g3 qc0 c1 c2 c3 c4d c4db vdd gnd cla4
+Xsum p0 p1 p2 p3 qc0 c1 c2 c3 s0d s1d s2d s3d vdd gnd sum4
+
+* ---- Output registers ----
+Xrs0 s0d clk s0 vdd gnd tspc_dff
+Xrs1 s1d clk s1 vdd gnd tspc_dff
+Xrs2 s2d clk s2 vdd gnd tspc_dff
+Xrs3 s3d clk s3 vdd gnd tspc_dff
+Xrc4 c4d clk c4 vdd gnd tspc_dff
+.ends adder4_reg

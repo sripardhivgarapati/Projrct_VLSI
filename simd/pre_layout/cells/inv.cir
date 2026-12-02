@@ -1,0 +1,12 @@
+* INV: static CMOS inverter, Wp/Wn = 20L/10L
+.param LAMBDA = 0.09u
+.param L = 0.18u
+.param WP_INV = 20*LAMBDA
+.param WN_INV = 10*LAMBDA
+
+.subckt inv in out vdd gnd
+MP out in vdd vdd CMOSP W={WP_INV} L={L}
++ AS={5*WP_INV*LAMBDA} PS={10*LAMBDA+2*WP_INV} AD={5*WP_INV*LAMBDA} PD={10*LAMBDA+2*WP_INV}
+MN out in gnd gnd CMOSN W={WN_INV} L={L}
++ AS={5*WN_INV*LAMBDA} PS={10*LAMBDA+2*WN_INV} AD={5*WN_INV*LAMBDA} PD={10*LAMBDA+2*WN_INV}
+.ends inv

@@ -1,0 +1,16 @@
+* NAND2: static CMOS, parallel PMOS 20L, series NMOS 20L (a next to output, b next to gnd)
+.param LAMBDA = 0.09u
+.param L = 0.18u
+.param WP_NAND = 20*LAMBDA
+.param WN_NAND = 20*LAMBDA
+
+.subckt nand2 a b y vdd gnd
+MPA y a vdd vdd CMOSP W={WP_NAND} L={L}
++ AS={5*WP_NAND*LAMBDA} PS={10*LAMBDA+2*WP_NAND} AD={5*WP_NAND*LAMBDA} PD={10*LAMBDA+2*WP_NAND}
+MPB y b vdd vdd CMOSP W={WP_NAND} L={L}
++ AS={5*WP_NAND*LAMBDA} PS={10*LAMBDA+2*WP_NAND} AD={5*WP_NAND*LAMBDA} PD={10*LAMBDA+2*WP_NAND}
+MNA y a n1 gnd CMOSN W={WN_NAND} L={L}
++ AS={5*WN_NAND*LAMBDA} PS={10*LAMBDA+2*WN_NAND} AD={5*WN_NAND*LAMBDA} PD={10*LAMBDA+2*WN_NAND}
+MNB n1 b gnd gnd CMOSN W={WN_NAND} L={L}
++ AS={5*WN_NAND*LAMBDA} PS={10*LAMBDA+2*WN_NAND} AD={5*WN_NAND*LAMBDA} PD={10*LAMBDA+2*WN_NAND}
+.ends nand2

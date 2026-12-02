@@ -1,0 +1,2 @@
+# loads the course technology when Magic is started in this folder (so "magic <cell>.mag" just works)
+tech load ../../models/SCN6M_DEEP.09.tech27

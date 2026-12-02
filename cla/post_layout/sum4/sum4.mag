@@ -1,0 +1,86 @@
+magic
+tech scmos
+timestamp 1796188849
+<< checkpaint >>
+rect -69 -58 309 196
+rect -67 -67 68 -58
+<< metal3 >>
+rect 12 14 15 66
+rect 26 14 29 52
+rect 43 14 46 43
+rect 72 14 75 66
+rect 86 14 89 52
+rect 103 14 106 43
+rect 132 14 135 66
+rect 146 14 149 52
+rect 163 14 166 43
+rect 192 14 195 66
+rect 206 14 209 52
+rect 223 14 226 43
+<< m4contact >>
+rect 11 9 16 14
+rect 25 9 30 14
+rect 42 9 47 14
+rect 71 9 76 14
+rect 85 9 90 14
+rect 102 9 107 14
+rect 131 9 136 14
+rect 145 9 150 14
+rect 162 9 167 14
+rect 191 9 196 14
+rect 205 9 210 14
+rect 222 9 227 14
+use xor2_rt  x0
+timestamp 1796188849
+transform 1 0 4 0 1 19
+box -6 0 58 110
+use xor2_rt  x1
+timestamp 1796188849
+transform 1 0 64 0 1 19
+box -6 0 58 110
+use xor2_rt  x2
+timestamp 1796188849
+transform 1 0 124 0 1 19
+box -6 0 58 110
+use xor2_rt  x3
+timestamp 1796188849
+transform 1 0 184 0 1 19
+box -6 0 58 110
+<< labels >>
+rlabel metal1 s 4 59 8 63 0 x0_ab
+rlabel metal1 s 24 59 28 63 0 x0_bb
+rlabel metal1 s 64 59 68 63 0 x1_ab
+rlabel metal1 s 84 59 88 63 0 x1_bb
+rlabel metal1 s 124 59 128 63 0 x2_ab
+rlabel metal1 s 144 59 148 63 0 x2_bb
+rlabel metal1 s 184 59 188 63 0 x3_ab
+rlabel metal1 s 204 59 208 63 0 x3_bb
+rlabel metal1 s 0 19 240 27 0 gnd
+port 14 nsew default bidirectional
+rlabel metal1 s 0 117 240 125 0 vdd
+port 13 nsew default bidirectional
+rlabel metal4 11 9 16 14 0 p0
+port 1 nsew default input
+rlabel metal4 25 9 30 14 0 c0
+port 5 nsew default input
+rlabel metal4 42 9 47 14 0 s0
+port 9 nsew default input
+rlabel metal4 71 9 76 14 0 p1
+port 2 nsew default input
+rlabel metal4 85 9 90 14 0 c1
+port 6 nsew default input
+rlabel metal4 102 9 107 14 0 s1
+port 10 nsew default input
+rlabel metal4 131 9 136 14 0 p2
+port 3 nsew default input
+rlabel metal4 145 9 150 14 0 c2
+port 7 nsew default input
+rlabel metal4 162 9 167 14 0 s2
+port 11 nsew default input
+rlabel metal4 191 9 196 14 0 p3
+port 4 nsew default input
+rlabel metal4 205 9 210 14 0 c3
+port 8 nsew default input
+rlabel metal4 222 9 227 14 0 s3
+port 12 nsew default input
+<< end >>

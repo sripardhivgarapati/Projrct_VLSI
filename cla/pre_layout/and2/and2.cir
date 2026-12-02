@@ -1,0 +1,24 @@
+* AND2: NAND2 + output inverter (g = a.b), flat 6T
+.param LAMBDA = 0.09u
+.param L = 0.18u
+.param WP_AND = 20*LAMBDA
+.param WN_AND = 20*LAMBDA
+.param WPO_AND = 20*LAMBDA
+.param WNO_AND = 10*LAMBDA
+
+.subckt and2 a b y vdd gnd
+* ---- NAND2 stage ----
+MPA yb a vdd vdd CMOSP W={WP_AND} L={L}
++ AS={5*WP_AND*LAMBDA} PS={10*LAMBDA+2*WP_AND} AD={5*WP_AND*LAMBDA} PD={10*LAMBDA+2*WP_AND}
+MPB yb b vdd vdd CMOSP W={WP_AND} L={L}
++ AS={5*WP_AND*LAMBDA} PS={10*LAMBDA+2*WP_AND} AD={5*WP_AND*LAMBDA} PD={10*LAMBDA+2*WP_AND}
+MNA yb a n1 gnd CMOSN W={WN_AND} L={L}
++ AS={5*WN_AND*LAMBDA} PS={10*LAMBDA+2*WN_AND} AD={5*WN_AND*LAMBDA} PD={10*LAMBDA+2*WN_AND}
+MNB n1 b gnd gnd CMOSN W={WN_AND} L={L}
++ AS={5*WN_AND*LAMBDA} PS={10*LAMBDA+2*WN_AND} AD={5*WN_AND*LAMBDA} PD={10*LAMBDA+2*WN_AND}
+* ---- Output inverter ----
+MPO y yb vdd vdd CMOSP W={WPO_AND} L={L}
++ AS={5*WPO_AND*LAMBDA} PS={10*LAMBDA+2*WPO_AND} AD={5*WPO_AND*LAMBDA} PD={10*LAMBDA+2*WPO_AND}
+MNO y yb gnd gnd CMOSN W={WNO_AND} L={L}
++ AS={5*WNO_AND*LAMBDA} PS={10*LAMBDA+2*WNO_AND} AD={5*WNO_AND*LAMBDA} PD={10*LAMBDA+2*WNO_AND}
+.ends and2

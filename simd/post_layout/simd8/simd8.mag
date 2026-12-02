@@ -1,0 +1,671 @@
+magic
+tech scmos
+timestamp 1796188894
+<< checkpaint >>
+rect -101 -67 1436 525
+<< metal1 >>
+rect -34 437 0 439
+rect -34 432 -33 437
+rect -25 432 0 437
+rect -34 431 0 432
+rect 1290 339 1369 341
+rect 1290 334 1360 339
+rect 1368 334 1369 339
+rect 1290 333 1369 334
+rect -34 222 0 224
+rect -34 217 -33 222
+rect -25 217 0 222
+rect -34 216 0 217
+rect 1335 124 1369 126
+rect 1335 119 1360 124
+rect 1368 119 1369 124
+rect 1335 118 1369 119
+<< m2contact >>
+rect -33 432 -25 437
+rect 1360 334 1368 339
+rect -33 217 -25 222
+rect 1360 119 1368 124
+<< metal2 >>
+rect -34 437 -24 458
+rect -34 432 -33 437
+rect -25 432 -24 437
+rect -34 222 -24 432
+rect -34 217 -33 222
+rect -25 217 -24 222
+rect -34 0 -24 217
+rect 1359 339 1369 458
+rect 1359 334 1360 339
+rect 1368 334 1369 339
+rect 1359 124 1369 334
+rect 1359 119 1360 124
+rect 1368 119 1369 124
+rect 1359 0 1369 119
+<< metal3 >>
+rect 25 376 28 448
+rect 35 385 38 448
+rect 145 376 148 448
+rect 155 385 158 448
+rect 265 376 268 448
+rect 275 385 278 448
+rect 385 376 388 448
+rect 395 385 398 448
+rect 47 328 50 357
+rect 25 161 28 323
+rect 35 170 38 323
+rect 103 319 106 357
+rect 167 310 170 357
+rect 145 161 148 305
+rect 155 170 158 305
+rect 223 301 226 357
+rect 287 292 290 357
+rect 265 161 268 287
+rect 275 170 278 287
+rect 343 283 346 357
+rect 407 274 410 357
+rect 385 161 388 269
+rect 395 170 398 269
+rect 463 265 466 357
+rect 485 256 488 368
+rect 509 364 512 448
+rect 493 328 496 359
+rect 525 319 528 359
+rect 548 256 551 379
+rect 556 247 559 357
+rect 568 256 571 371
+rect 666 367 669 448
+rect 576 310 579 362
+rect 592 328 595 362
+rect 618 301 621 362
+rect 650 319 653 362
+rect 689 256 692 379
+rect 697 238 700 357
+rect 709 256 712 374
+rect 871 370 874 448
+rect 717 292 720 365
+rect 743 283 746 365
+rect 759 310 762 365
+rect 775 328 778 365
+rect 791 301 794 365
+rect 855 319 858 365
+rect 894 256 897 379
+rect 902 328 905 357
+rect 914 310 917 371
+rect 922 274 925 362
+rect 938 292 941 362
+rect 964 265 967 362
+rect 996 283 999 362
+rect 1012 238 1015 362
+rect 1035 310 1038 379
+rect 1043 292 1046 357
+rect 1062 319 1065 380
+rect 1076 371 1079 448
+rect 1093 319 1096 357
+rect 1122 301 1125 380
+rect 1136 247 1139 366
+rect 1153 319 1156 357
+rect 1182 283 1185 380
+rect 1196 238 1199 366
+rect 1213 319 1216 357
+rect 1242 265 1245 380
+rect 1256 328 1259 366
+rect 1273 328 1276 357
+rect 47 113 50 142
+rect 103 104 106 142
+rect 167 95 170 142
+rect 223 86 226 142
+rect 287 77 290 142
+rect 343 68 346 142
+rect 407 59 410 142
+rect 463 50 466 142
+rect 485 41 488 153
+rect 493 113 496 144
+rect 509 32 512 144
+rect 525 104 528 144
+rect 548 41 551 164
+rect 556 23 559 142
+rect 568 41 571 156
+rect 576 95 579 147
+rect 592 113 595 147
+rect 618 86 621 147
+rect 650 104 653 147
+rect 666 32 669 147
+rect 689 41 692 164
+rect 697 14 700 142
+rect 709 41 712 159
+rect 717 77 720 150
+rect 743 68 746 150
+rect 759 95 762 150
+rect 775 113 778 150
+rect 791 86 794 150
+rect 855 104 858 150
+rect 871 32 874 150
+rect 894 41 897 164
+rect 902 113 905 142
+rect 914 95 917 156
+rect 922 59 925 147
+rect 938 77 941 147
+rect 964 50 967 147
+rect 996 68 999 147
+rect 1012 14 1015 147
+rect 1035 95 1038 164
+rect 1043 77 1046 142
+rect 1062 104 1065 165
+rect 1076 32 1079 151
+rect 1093 104 1096 142
+rect 1122 86 1125 165
+rect 1136 23 1139 151
+rect 1153 104 1156 142
+rect 1182 68 1185 165
+rect 1196 14 1199 151
+rect 1213 104 1216 142
+rect 1242 50 1245 165
+rect 1256 113 1259 151
+rect 1273 113 1276 142
+rect 1295 32 1298 156
+rect 1303 152 1306 305
+rect 1319 113 1322 147
+<< m4contact >>
+rect 24 448 29 453
+rect 34 448 39 453
+rect 144 448 149 453
+rect 154 448 159 453
+rect 264 448 269 453
+rect 274 448 279 453
+rect 384 448 389 453
+rect 394 448 399 453
+rect 508 448 513 453
+rect 665 448 670 453
+rect 870 448 875 453
+rect 1075 448 1080 453
+rect 24 323 29 328
+rect 34 323 39 328
+rect 46 323 51 328
+rect 102 314 107 319
+rect 144 305 149 310
+rect 154 305 159 310
+rect 166 305 171 310
+rect 222 296 227 301
+rect 264 287 269 292
+rect 274 287 279 292
+rect 286 287 291 292
+rect 342 278 347 283
+rect 384 269 389 274
+rect 394 269 399 274
+rect 406 269 411 274
+rect 462 260 467 265
+rect 492 323 497 328
+rect 524 314 529 319
+rect 484 251 489 256
+rect 547 251 552 256
+rect 591 323 596 328
+rect 575 305 580 310
+rect 649 314 654 319
+rect 617 296 622 301
+rect 567 251 572 256
+rect 688 251 693 256
+rect 555 242 560 247
+rect 716 287 721 292
+rect 774 323 779 328
+rect 758 305 763 310
+rect 854 314 859 319
+rect 790 296 795 301
+rect 742 278 747 283
+rect 901 323 906 328
+rect 913 305 918 310
+rect 937 287 942 292
+rect 921 269 926 274
+rect 995 278 1000 283
+rect 963 260 968 265
+rect 708 251 713 256
+rect 893 251 898 256
+rect 1034 305 1039 310
+rect 1061 314 1066 319
+rect 1092 314 1097 319
+rect 1121 296 1126 301
+rect 1042 287 1047 292
+rect 1152 314 1157 319
+rect 1181 278 1186 283
+rect 1135 242 1140 247
+rect 1212 314 1217 319
+rect 1255 323 1260 328
+rect 1272 323 1277 328
+rect 1302 305 1307 310
+rect 1241 260 1246 265
+rect 696 233 701 238
+rect 1011 233 1016 238
+rect 1195 233 1200 238
+rect 46 108 51 113
+rect 102 99 107 104
+rect 166 90 171 95
+rect 222 81 227 86
+rect 286 72 291 77
+rect 342 63 347 68
+rect 406 54 411 59
+rect 462 45 467 50
+rect 492 108 497 113
+rect 484 36 489 41
+rect 524 99 529 104
+rect 547 36 552 41
+rect 508 27 513 32
+rect 591 108 596 113
+rect 575 90 580 95
+rect 649 99 654 104
+rect 617 81 622 86
+rect 567 36 572 41
+rect 688 36 693 41
+rect 665 27 670 32
+rect 555 18 560 23
+rect 716 72 721 77
+rect 774 108 779 113
+rect 758 90 763 95
+rect 854 99 859 104
+rect 790 81 795 86
+rect 742 63 747 68
+rect 708 36 713 41
+rect 901 108 906 113
+rect 913 90 918 95
+rect 937 72 942 77
+rect 921 54 926 59
+rect 995 63 1000 68
+rect 963 45 968 50
+rect 893 36 898 41
+rect 870 27 875 32
+rect 1034 90 1039 95
+rect 1061 99 1066 104
+rect 1042 72 1047 77
+rect 1092 99 1097 104
+rect 1121 81 1126 86
+rect 1075 27 1080 32
+rect 1152 99 1157 104
+rect 1181 63 1186 68
+rect 1135 18 1140 23
+rect 1212 99 1217 104
+rect 1255 108 1260 113
+rect 1272 108 1277 113
+rect 1241 45 1246 50
+rect 1318 108 1323 113
+rect 1294 27 1299 32
+rect 696 9 701 14
+rect 1011 9 1016 14
+rect 1195 9 1200 14
+<< metal4 >>
+rect 513 448 665 453
+rect 670 448 870 453
+rect 875 448 1075 453
+rect 51 323 492 328
+rect 497 323 591 328
+rect 596 323 774 328
+rect 906 323 1255 328
+rect 107 314 524 319
+rect 529 314 649 319
+rect 654 314 854 319
+rect 859 314 1061 319
+rect 171 305 575 310
+rect 580 305 758 310
+rect 918 305 1034 310
+rect 1039 305 1302 310
+rect 227 296 617 301
+rect 622 296 790 301
+rect 795 296 1121 301
+rect 291 287 716 292
+rect 721 287 937 292
+rect 347 278 742 283
+rect 747 278 995 283
+rect 1000 278 1181 283
+rect 411 269 921 274
+rect 467 260 963 265
+rect 968 260 1241 265
+rect 489 251 547 256
+rect 572 251 688 256
+rect 713 251 893 256
+rect 560 242 1135 247
+rect 701 233 1011 238
+rect 1016 233 1195 238
+rect 51 108 492 113
+rect 497 108 591 113
+rect 596 108 774 113
+rect 906 108 1255 113
+rect 107 99 524 104
+rect 529 99 649 104
+rect 654 99 854 104
+rect 859 99 1061 104
+rect 171 90 575 95
+rect 580 90 758 95
+rect 918 90 1034 95
+rect 227 81 617 86
+rect 622 81 790 86
+rect 795 81 1121 86
+rect 291 72 716 77
+rect 721 72 937 77
+rect 347 63 742 68
+rect 747 63 995 68
+rect 1000 63 1181 68
+rect 411 54 921 59
+rect 467 45 963 50
+rect 968 45 1241 50
+rect 489 36 547 41
+rect 572 36 688 41
+rect 713 36 893 41
+rect 513 27 665 32
+rect 670 27 870 32
+rect 875 27 1075 32
+rect 1080 27 1294 32
+rect 560 18 1135 23
+rect 701 9 1011 14
+rect 1016 9 1195 14
+use cgate_rt  xcg
+timestamp 1796188894
+transform 1 0 1290 0 1 118
+box -2 0 47 110
+use aoi21_rt  xhi_xcla_xa1
+timestamp 1796188894
+transform 1 0 480 0 1 118
+box -2 0 63 110
+use aoi_c2_rt  xhi_xcla_xa2
+timestamp 1796188894
+transform 1 0 563 0 1 118
+box -2 0 121 110
+use aoi_c3_rt  xhi_xcla_xa3
+timestamp 1796188894
+transform 1 0 704 0 1 118
+box -2 0 185 110
+use aoi_c2_rt  xhi_xcla_xa4
+timestamp 1796188894
+transform 1 0 909 0 1 118
+box -2 0 121 110
+use inv_rt  xhi_xcla_xi1
+timestamp 1796188894
+transform 1 0 545 0 1 118
+box -6 0 20 110
+use inv_rt  xhi_xcla_xi2
+timestamp 1796188894
+transform 1 0 686 0 1 118
+box -6 0 20 110
+use inv_rt  xhi_xcla_xi3
+timestamp 1796188894
+transform 1 0 891 0 1 118
+box -6 0 20 110
+use inv_rt  xhi_xcla_xi4
+timestamp 1796188894
+transform 1 0 1032 0 1 118
+box -6 0 20 110
+use pg1_rt  xhi_xpg_x0
+timestamp 1796188894
+transform 1 0 4 0 1 118
+box -6 0 118 110
+use pg1_rt  xhi_xpg_x1
+timestamp 1796188894
+transform 1 0 124 0 1 118
+box -6 0 118 110
+use pg1_rt  xhi_xpg_x2
+timestamp 1796188894
+transform 1 0 244 0 1 118
+box -6 0 118 110
+use pg1_rt  xhi_xpg_x3
+timestamp 1796188894
+transform 1 0 364 0 1 118
+box -6 0 118 110
+use xor2_rt  xhi_xsum_x0
+timestamp 1796188894
+transform 1 0 1054 0 1 118
+box -6 0 58 110
+use xor2_rt  xhi_xsum_x1
+timestamp 1796188894
+transform 1 0 1114 0 1 118
+box -6 0 58 110
+use xor2_rt  xhi_xsum_x2
+timestamp 1796188894
+transform 1 0 1174 0 1 118
+box -6 0 58 110
+use xor2_rt  xhi_xsum_x3
+timestamp 1796188894
+transform 1 0 1234 0 1 118
+box -6 0 58 110
+use aoi21_rt  xlo_xcla_xa1
+timestamp 1796188894
+transform 1 0 480 0 1 333
+box -2 0 63 110
+use aoi_c2_rt  xlo_xcla_xa2
+timestamp 1796188894
+transform 1 0 563 0 1 333
+box -2 0 121 110
+use aoi_c3_rt  xlo_xcla_xa3
+timestamp 1796188894
+transform 1 0 704 0 1 333
+box -2 0 185 110
+use aoi_c2_rt  xlo_xcla_xa4
+timestamp 1796188894
+transform 1 0 909 0 1 333
+box -2 0 121 110
+use inv_rt  xlo_xcla_xi1
+timestamp 1796188894
+transform 1 0 545 0 1 333
+box -6 0 20 110
+use inv_rt  xlo_xcla_xi2
+timestamp 1796188894
+transform 1 0 686 0 1 333
+box -6 0 20 110
+use inv_rt  xlo_xcla_xi3
+timestamp 1796188894
+transform 1 0 891 0 1 333
+box -6 0 20 110
+use inv_rt  xlo_xcla_xi4
+timestamp 1796188894
+transform 1 0 1032 0 1 333
+box -6 0 20 110
+use pg1_rt  xlo_xpg_x0
+timestamp 1796188894
+transform 1 0 4 0 1 333
+box -6 0 118 110
+use pg1_rt  xlo_xpg_x1
+timestamp 1796188894
+transform 1 0 124 0 1 333
+box -6 0 118 110
+use pg1_rt  xlo_xpg_x2
+timestamp 1796188894
+transform 1 0 244 0 1 333
+box -6 0 118 110
+use pg1_rt  xlo_xpg_x3
+timestamp 1796188894
+transform 1 0 364 0 1 333
+box -6 0 118 110
+use xor2_rt  xlo_xsum_x0
+timestamp 1796188894
+transform 1 0 1054 0 1 333
+box -6 0 58 110
+use xor2_rt  xlo_xsum_x1
+timestamp 1796188894
+transform 1 0 1114 0 1 333
+box -6 0 58 110
+use xor2_rt  xlo_xsum_x2
+timestamp 1796188894
+transform 1 0 1174 0 1 333
+box -6 0 58 110
+use xor2_rt  xlo_xsum_x3
+timestamp 1796188894
+transform 1 0 1234 0 1 333
+box -6 0 58 110
+<< labels >>
+rlabel metal1 s 14 389 18 393 0 xlo_xpg_x0_xg_yb
+rlabel ndiffusion s 14 353 18 357 0 xlo_xpg_x0_xg_n1
+rlabel metal1 s 64 373 68 377 0 xlo_xpg_x0_xp_ab
+rlabel metal1 s 84 373 88 377 0 xlo_xpg_x0_xp_bb
+rlabel metal1 s 134 389 138 393 0 xlo_xpg_x1_xg_yb
+rlabel ndiffusion s 134 353 138 357 0 xlo_xpg_x1_xg_n1
+rlabel metal1 s 184 373 188 377 0 xlo_xpg_x1_xp_ab
+rlabel metal1 s 204 373 208 377 0 xlo_xpg_x1_xp_bb
+rlabel metal1 s 254 389 258 393 0 xlo_xpg_x2_xg_yb
+rlabel ndiffusion s 254 353 258 357 0 xlo_xpg_x2_xg_n1
+rlabel metal1 s 304 373 308 377 0 xlo_xpg_x2_xp_ab
+rlabel metal1 s 324 373 328 377 0 xlo_xpg_x2_xp_bb
+rlabel metal1 s 374 389 378 393 0 xlo_xpg_x3_xg_yb
+rlabel ndiffusion s 374 353 378 357 0 xlo_xpg_x3_xg_n1
+rlabel metal1 s 424 373 428 377 0 xlo_xpg_x3_xp_ab
+rlabel metal1 s 444 373 448 377 0 xlo_xpg_x3_xp_bb
+rlabel pdiffusion s 500 397 504 410 0 xlo_xcla_xa1_x
+rlabel ndiffusion s 512 345 524 352 0 xlo_xcla_xa1_n1
+rlabel pdiffusion s 583 397 587 417 0 xlo_xcla_xa2_x1
+rlabel pdiffusion s 599 397 603 417 0 xlo_xcla_xa2_x2
+rlabel ndiffusion s 595 345 617 355 0 xlo_xcla_xa2_a1
+rlabel ndiffusion s 637 345 649 355 0 xlo_xcla_xa2_b1
+rlabel ndiffusion s 653 345 665 355 0 xlo_xcla_xa2_b2
+rlabel pdiffusion s 708 397 712 423 0 xlo_xcla_xa3_x1
+rlabel pdiffusion s 733 397 737 423 0 xlo_xcla_xa3_x2
+rlabel pdiffusion s 782 397 786 423 0 xlo_xcla_xa3_x3
+rlabel ndiffusion s 746 345 758 358 0 xlo_xcla_xa3_a1
+rlabel ndiffusion s 778 345 790 358 0 xlo_xcla_xa3_b2
+rlabel ndiffusion s 794 345 806 358 0 xlo_xcla_xa3_b1
+rlabel ndiffusion s 826 345 838 358 0 xlo_xcla_xa3_d1
+rlabel ndiffusion s 842 345 854 358 0 xlo_xcla_xa3_d2
+rlabel ndiffusion s 858 345 870 358 0 xlo_xcla_xa3_d3
+rlabel pdiffusion s 929 397 933 417 0 xlo_xcla_xa4_x1
+rlabel pdiffusion s 945 397 949 417 0 xlo_xcla_xa4_x2
+rlabel ndiffusion s 941 345 963 355 0 xlo_xcla_xa4_a1
+rlabel ndiffusion s 983 345 995 355 0 xlo_xcla_xa4_b1
+rlabel ndiffusion s 999 345 1011 355 0 xlo_xcla_xa4_b2
+rlabel metal1 s 1054 373 1058 377 0 xlo_xsum_x0_ab
+rlabel metal1 s 1074 373 1078 377 0 xlo_xsum_x0_bb
+rlabel metal1 s 1114 373 1118 377 0 xlo_xsum_x1_ab
+rlabel metal1 s 1134 373 1138 377 0 xlo_xsum_x1_bb
+rlabel metal1 s 1174 373 1178 377 0 xlo_xsum_x2_ab
+rlabel metal1 s 1194 373 1198 377 0 xlo_xsum_x2_bb
+rlabel metal1 s 1234 373 1238 377 0 xlo_xsum_x3_ab
+rlabel metal1 s 1254 373 1258 377 0 xlo_xsum_x3_bb
+rlabel metal1 s 14 174 18 178 0 xhi_xpg_x0_xg_yb
+rlabel ndiffusion s 14 138 18 142 0 xhi_xpg_x0_xg_n1
+rlabel metal1 s 64 158 68 162 0 xhi_xpg_x0_xp_ab
+rlabel metal1 s 84 158 88 162 0 xhi_xpg_x0_xp_bb
+rlabel metal1 s 134 174 138 178 0 xhi_xpg_x1_xg_yb
+rlabel ndiffusion s 134 138 138 142 0 xhi_xpg_x1_xg_n1
+rlabel metal1 s 184 158 188 162 0 xhi_xpg_x1_xp_ab
+rlabel metal1 s 204 158 208 162 0 xhi_xpg_x1_xp_bb
+rlabel metal1 s 254 174 258 178 0 xhi_xpg_x2_xg_yb
+rlabel ndiffusion s 254 138 258 142 0 xhi_xpg_x2_xg_n1
+rlabel metal1 s 304 158 308 162 0 xhi_xpg_x2_xp_ab
+rlabel metal1 s 324 158 328 162 0 xhi_xpg_x2_xp_bb
+rlabel metal1 s 374 174 378 178 0 xhi_xpg_x3_xg_yb
+rlabel ndiffusion s 374 138 378 142 0 xhi_xpg_x3_xg_n1
+rlabel metal1 s 424 158 428 162 0 xhi_xpg_x3_xp_ab
+rlabel metal1 s 444 158 448 162 0 xhi_xpg_x3_xp_bb
+rlabel pdiffusion s 500 182 504 195 0 xhi_xcla_xa1_x
+rlabel ndiffusion s 512 130 524 137 0 xhi_xcla_xa1_n1
+rlabel pdiffusion s 583 182 587 202 0 xhi_xcla_xa2_x1
+rlabel pdiffusion s 599 182 603 202 0 xhi_xcla_xa2_x2
+rlabel ndiffusion s 595 130 617 140 0 xhi_xcla_xa2_a1
+rlabel ndiffusion s 637 130 649 140 0 xhi_xcla_xa2_b1
+rlabel ndiffusion s 653 130 665 140 0 xhi_xcla_xa2_b2
+rlabel pdiffusion s 708 182 712 208 0 xhi_xcla_xa3_x1
+rlabel pdiffusion s 733 182 737 208 0 xhi_xcla_xa3_x2
+rlabel pdiffusion s 782 182 786 208 0 xhi_xcla_xa3_x3
+rlabel ndiffusion s 746 130 758 143 0 xhi_xcla_xa3_a1
+rlabel ndiffusion s 778 130 790 143 0 xhi_xcla_xa3_b2
+rlabel ndiffusion s 794 130 806 143 0 xhi_xcla_xa3_b1
+rlabel ndiffusion s 826 130 838 143 0 xhi_xcla_xa3_d1
+rlabel ndiffusion s 842 130 854 143 0 xhi_xcla_xa3_d2
+rlabel ndiffusion s 858 130 870 143 0 xhi_xcla_xa3_d3
+rlabel pdiffusion s 929 182 933 202 0 xhi_xcla_xa4_x1
+rlabel pdiffusion s 945 182 949 202 0 xhi_xcla_xa4_x2
+rlabel ndiffusion s 941 130 963 140 0 xhi_xcla_xa4_a1
+rlabel ndiffusion s 983 130 995 140 0 xhi_xcla_xa4_b1
+rlabel ndiffusion s 999 130 1011 140 0 xhi_xcla_xa4_b2
+rlabel metal1 s 1054 158 1058 162 0 xhi_xsum_x0_ab
+rlabel metal1 s 1074 158 1078 162 0 xhi_xsum_x0_bb
+rlabel metal1 s 1114 158 1118 162 0 xhi_xsum_x1_ab
+rlabel metal1 s 1134 158 1138 162 0 xhi_xsum_x1_bb
+rlabel metal1 s 1174 158 1178 162 0 xhi_xsum_x2_ab
+rlabel metal1 s 1194 158 1198 162 0 xhi_xsum_x2_bb
+rlabel metal1 s 1234 158 1238 162 0 xhi_xsum_x3_ab
+rlabel metal1 s 1254 158 1258 162 0 xhi_xsum_x3_bb
+rlabel pdiffusion s 1306 174 1318 214 0 xcg_x
+rlabel metal4 24 448 29 453 0 a0
+port 1 nsew default input
+rlabel metal4 34 448 39 453 0 b0
+port 9 nsew default input
+rlabel metal4 144 448 149 453 0 a1
+port 2 nsew default input
+rlabel metal4 154 448 159 453 0 b1
+port 10 nsew default input
+rlabel metal4 264 448 269 453 0 a2
+port 3 nsew default input
+rlabel metal4 274 448 279 453 0 b2
+port 11 nsew default input
+rlabel metal4 384 448 389 453 0 a3
+port 4 nsew default input
+rlabel metal4 394 448 399 453 0 b3
+port 12 nsew default input
+rlabel metal4 508 448 513 453 0 c0
+port 17 nsew default input
+rlabel metal4 24 323 29 328 0 a4
+port 5 nsew default input
+rlabel metal4 34 323 39 328 0 b4
+port 13 nsew default input
+rlabel metal4 46 323 51 328 0 xlo_g0
+rlabel metal4 901 323 906 328 0 xlo_c3
+rlabel metal4 1272 323 1277 328 0 s3
+port 22 nsew default input
+rlabel metal4 102 314 107 319 0 xlo_p0
+rlabel metal4 1092 314 1097 319 0 s0
+port 19 nsew default input
+rlabel metal4 1152 314 1157 319 0 s1
+port 20 nsew default input
+rlabel metal4 1212 314 1217 319 0 s2
+port 21 nsew default input
+rlabel metal4 144 305 149 310 0 a5
+port 6 nsew default input
+rlabel metal4 154 305 159 310 0 b5
+port 14 nsew default input
+rlabel metal4 166 305 171 310 0 xlo_g1
+rlabel metal4 913 305 918 310 0 c4b
+rlabel metal4 222 296 227 301 0 xlo_p1
+rlabel metal4 264 287 269 292 0 a6
+port 7 nsew default input
+rlabel metal4 274 287 279 292 0 b6
+port 15 nsew default input
+rlabel metal4 286 287 291 292 0 xlo_g2
+rlabel metal4 1042 287 1047 292 0 c4
+port 27 nsew default input
+rlabel metal4 342 278 347 283 0 xlo_p2
+rlabel metal4 384 269 389 274 0 a7
+port 8 nsew default input
+rlabel metal4 394 269 399 274 0 b7
+port 16 nsew default input
+rlabel metal4 406 269 411 274 0 xlo_g3
+rlabel metal4 462 260 467 265 0 xlo_p3
+rlabel metal4 484 251 489 256 0 xlo_xcla_c1b
+rlabel metal4 567 251 572 256 0 xlo_xcla_c2b
+rlabel metal4 708 251 713 256 0 xlo_xcla_c3b
+rlabel metal4 555 242 560 247 0 xlo_c1
+rlabel metal4 696 233 701 238 0 xlo_c2
+rlabel metal4 46 108 51 113 0 xhi_g0
+rlabel metal4 901 108 906 113 0 xhi_c3
+rlabel metal4 1272 108 1277 113 0 s7
+port 26 nsew default input
+rlabel metal4 1318 108 1323 113 0 simd
+port 18 nsew default input
+rlabel metal4 102 99 107 104 0 xhi_p0
+rlabel metal4 1092 99 1097 104 0 s4
+port 23 nsew default input
+rlabel metal4 1152 99 1157 104 0 s5
+port 24 nsew default input
+rlabel metal4 1212 99 1217 104 0 s6
+port 25 nsew default input
+rlabel metal4 166 90 171 95 0 xhi_g1
+rlabel metal4 913 90 918 95 0 c8b
+rlabel metal4 222 81 227 86 0 xhi_p1
+rlabel metal4 286 72 291 77 0 xhi_g2
+rlabel metal4 1042 72 1047 77 0 c8
+port 28 nsew default input
+rlabel metal4 342 63 347 68 0 xhi_p2
+rlabel metal4 406 54 411 59 0 xhi_g3
+rlabel metal4 462 45 467 50 0 xhi_p3
+rlabel metal4 484 36 489 41 0 xhi_xcla_c1b
+rlabel metal4 567 36 572 41 0 xhi_xcla_c2b
+rlabel metal4 708 36 713 41 0 xhi_xcla_c3b
+rlabel metal4 508 27 513 32 0 cin
+rlabel metal4 555 18 560 23 0 xhi_c1
+rlabel metal4 696 9 701 14 0 xhi_c2
+rlabel metal2 -34 0 -24 458 0 vdd
+port 29 nsew default bidirectional
+rlabel metal2 1359 0 1369 458 0 gnd
+port 30 nsew default bidirectional
+<< end >>

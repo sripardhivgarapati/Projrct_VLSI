@@ -1,0 +1,13 @@
+* P/G block: pg1 = xor2 (p) + and2 (g), pg4 = 4 x pg1 (needs xor2.cir, and2.cir)
+
+.subckt pg1 a b p g vdd gnd
+Xp a b p vdd gnd xor2
+Xg a b g vdd gnd and2
+.ends pg1
+
+.subckt pg4 a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 vdd gnd
+X0 a0 b0 p0 g0 vdd gnd pg1
+X1 a1 b1 p1 g1 vdd gnd pg1
+X2 a2 b2 p2 g2 vdd gnd pg1
+X3 a3 b3 p3 g3 vdd gnd pg1
+.ends pg4
